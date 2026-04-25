@@ -1,0 +1,56 @@
+CREATE DATABASE rentacar;
+USE rentacar;
+
+
+CREATE TABLE usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(50) NOT NULL,
+    correo VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    rol VARCHAR(20) NOT NULL
+);
+
+
+CREATE TABLE vehiculos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    marca VARCHAR(50) NOT NULL,
+    modelo VARCHAR(50) NOT NULL,
+    anio INT NOT NULL,
+    tipo VARCHAR(50) NOT NULL,
+    transmision VARCHAR(20) NOT NULL,
+    estado VARCHAR(20) NOT NULL
+);
+
+
+CREATE TABLE alquileres (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    cliente VARCHAR(50) NOT NULL,
+    fecha DATE NOT NULL,
+    dias INT NOT NULL,
+    nota TEXT NULL,
+    vehiculo_id INT,
+    FOREIGN KEY (vehiculo_id) REFERENCES vehiculos(id)
+);
+
+
+INSERT INTO usuarios (nombre, correo, password, rol) VALUES
+('Admin', 'admin@gmail.com', '1234', 'admin');
+
+
+INSERT INTO vehiculos (marca, modelo, anio, tipo, transmision, estado) VALUES
+('Toyota', 'Corolla', 2020, 'Sedan', 'Automático', 'Disponible'),
+('Honda', 'Civic', 2019, 'Sedan', 'Manual', 'Disponible'),
+('Nissan', 'Frontier', 2021, 'Pickup', 'Manual', 'Disponible'),
+('Hyundai', 'Tucson', 2022, 'SUV', 'Automático', 'Disponible'),
+('Kia', 'Sportage', 2021, 'SUV', 'Automático', 'Disponible');
+
+INSERT INTO alquileres (cliente, fecha, dias, nota, vehiculo_id) VALUES
+('Juan Perez', '2026-04-20', 3, 'Entrega en la mañana', 1),
+('Maria Lopez', '2026-04-21', 5, NULL, 2),
+('Carlos Ruiz', '2026-04-22', 2, 'Cliente frecuente', 3),
+('Ana Torres', '2026-04-23', 7, NULL, 4),
+('Luis Gomez', '2026-04-24', 1, 'Urgente', 5);
+
+
+
+ 
